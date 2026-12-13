@@ -1,0 +1,33 @@
+# Design-time inventory. No provider calls or automatic fallback enabled.
+version = 1
+enabled = false
+fallback_enabled = false
+# Intentionally omit model bindings, secrets and request parameters until qualification.
+[bindings]
+
+[roles.text]
+requires = ["text_input", "structured_output"]
+prompts = ["interpret", "advise", "repair"]
+
+[roles.vision]
+requires = ["image_input", "structured_output"]
+prompts = ["observe_image", "observe_frames"]
+
+[candidates.openai_mini]
+provider = "OpenAI"
+model = "gpt-5.4-mini-2026-03-17"
+status = "public_documentation_only"
+source = "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+checked = "2026-12-13"
+context_tokens = 400000
+provider_max_output_tokens = 128000
+documented_inputs = ["text", "image"]
+structured_output = true
+native_video = false
+native_audio = false
+documented_efforts = ["none", "low", "medium", "high", "xhigh"]
+# Public reference prices, USD per million text tokens. Recheck account tier before use.
+[candidates.openai_mini.reference_usd_per_million]
+input = 0.75
+cached_input = 0.075
+output = 4.50
